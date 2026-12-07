@@ -1,0 +1,56 @@
+export type Company = { corp_code: string; name: string; stock_code: string; market: string };
+export type Metric = { value: string | null; cumulative: string | null; kind: "stock" | "flow";
+  currency: string; account: string; account_id?: string; derived: boolean; source_receipts?: string[] };
+export type Point = { year: number; quarter: number; basis: string; label: string; receipt: string;
+  filed_on: string; end: string; metrics: Record<string, Metric>; ratios: Record<string, string | null>;
+  price?: number | null; valuation?: { per?: number | null; pbr?: number | null; eps?: number | null; bps?: number | null } | null;
+  issues: string[]; newer_pending: string | null; url: string;
+  raw: { sj_div: string; account_nm: string; thstrm_amount: string; thstrm_add_amount?: string; currency?: string }[] };
+export type OrderRow = { label: string; is_total: boolean; total: string | null; delivered: string | null; backlog: string | null };
+export type Orders = { receipt: string; filed_on: string; period: { end?: string } | null; url: string;
+  status: string; issues: string[]; tables: { filename: string; table_index: number; status: string;
+    unit: string | null; currency: string | null; context: string; scope: string; rows: OrderRow[]; summary: OrderRow | null }[] };
+export type Filing = { receipt: string; title: string; date: string; regular: boolean; downloaded: boolean;
+  remarks: string; url: string; period: { status: string; reason?: string } | null;
+  jobs: { kind: string; basis?: string; state: string; error: string | null }[] };
+export type ValuationSummary = { current_price: number | null; market_cap: string | null; per: number | null; pbr: number | null; eps: number | null; bps: number | null; dividend_yield?: number | null };
+export type Detail = { company: Company; basis: string; mode: string; points: Point[]; filings: Filing[]; orders: Orders | null; valuation?: ValuationSummary | null };
+export type GrowthCompany = {
+  corp_code: string;
+  name: string;
+  stock_code: string;
+  market: string;
+  basis: string;
+  base_quarter: string;
+  consecutive_quarters: number;
+  recent_revenue: string;
+  recent_operating_profit: string;
+  revenue_growth: number | null;
+  op_growth: number | null;
+  history: {
+    label: string;
+    revenue: string;
+    operating_profit: string;
+  }[];
+};
+export type ScreenerResult = {
+  mode: "qoq" | "yoy";
+  basis: string;
+  total: number;
+  items: GrowthCompany[];
+};
+
+export type Status = { configured: boolean; worker_running: boolean; companies: number; filings: number;
+  statements: number; jobs: Record<string, number>; quota: { date: string; count: number } | null;
+  daily_budget: number; last_poll: string | null; poll_seconds: number;
+  backfill: Record<string, { end: string; done?: boolean }> };
+export type CollectionJob = { kind: string; receipt: string | null; basis: string | null; company: string | null;
+  title: string | null; market: string | null; start: string | null; end: string | null; page: number | null;
+  at: string; state: string; error: string | null; attempts: number; url: string | null };
+export type CollectionProgress = Status & { as_of: string; phase: string; downloaded: number;
+  regular_filings: number; financial_reports: number; current: CollectionJob | null;
+  queue: { kind: string; state: string; count: number }[]; recent: CollectionJob[]; attention: CollectionJob[];
+  next_retry: string | null; next_poll: string | null; last_completed: string | null;
+  history: Record<string, { start: string | null; end: string; page: number; total_pages: number | null;
+    last_page_completed: number; done: boolean; completed_windows: number; total_windows: number;
+    search_percent: number; anchor_end: string }> };

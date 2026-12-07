@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+.tools/
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+node_modules/
+.next/
+data/*
+!data/.gitkeep
+*.log
+*.tsbuildinfo
+frontend/test-results/
+frontend/playwright-report/
